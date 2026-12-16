@@ -3,18 +3,20 @@ import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 /* ─── Wordmark ─────────────────────────────────────────────── */
-export function Mark({ className }: { className?: string }) {
-  // A punched 35mm frame with a star in the window: the Stellar mark.
+export function Mark({ className, mono = false }: { className?: string; mono?: boolean }) {
+  // The Stellar mark: four discs, and the star formed in the space between them.
+  // Discs take the text colour; the star is accent unless `mono` asks for one colour.
+  // Source files: public/brand/. Geometry must match them exactly.
   return (
-    <svg viewBox="0 0 40 28" className={cn("h-6 w-auto", className)} aria-hidden="true" fill="none">
-      <rect x="0.75" y="0.75" width="38.5" height="26.5" rx="1.5" stroke="currentColor" strokeWidth="1.5" />
-      {[4, 10, 16, 22].map((y) => (
-        <g key={y}>
-          <rect x="3.5" y={y} width="3" height="2.4" fill="currentColor" />
-          <rect x="33.5" y={y} width="3" height="2.4" fill="currentColor" />
-        </g>
-      ))}
-      <path d="M20 6.5l2.1 5.4 5.7.3-4.5 3.6 1.5 5.6L20 18.3l-4.8 3.1 1.5-5.6-4.5-3.6 5.7-.3L20 6.5z" fill="currentColor" />
+    <svg viewBox="0 0 100 100" className={cn("h-7 w-auto", className)} aria-hidden="true" fill="currentColor">
+      <circle cx="22" cy="22" r="20" />
+      <circle cx="78" cy="22" r="20" />
+      <circle cx="22" cy="78" r="20" />
+      <circle cx="78" cy="78" r="20" />
+      <path
+        d="M50 22A28 28 0 0 0 78 50A28 28 0 0 0 50 78A28 28 0 0 0 22 50A28 28 0 0 0 50 22Z"
+        className={mono ? undefined : "fill-accent"}
+      />
     </svg>
   );
 }
@@ -22,9 +24,9 @@ export function Mark({ className }: { className?: string }) {
 export function Wordmark({ className, tone = "edge" }: { className?: string; tone?: "edge" | "accent" | "ink" }) {
   const color = tone === "accent" ? "text-accent" : tone === "ink" ? "text-ink" : "text-edge";
   return (
-    <span className={cn("inline-flex items-center gap-2.5", color, className)}>
-      <Mark />
-      <span className="font-display uppercase tracking-[0.06em] text-[1.35rem] leading-none">
+    <span className={cn("inline-flex items-center gap-3", color, className)}>
+      <Mark mono={tone !== "edge"} />
+      <span className="font-display font-medium uppercase tracking-[0.1em] text-[1.35rem] leading-none">
         Stellar <span className="font-light">Infomatica</span>
       </span>
     </span>

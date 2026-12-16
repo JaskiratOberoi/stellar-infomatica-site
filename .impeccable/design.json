@@ -150,7 +150,7 @@
       "State is a mark (tape flag, grease tick, tape band, pin and trim), never a colour change or a glow.",
       "Sprocket strips are the edge treatment on every transition between the ink field and a char band or the rail.",
       "Plates (buttons) are punched metal tags with hole columns, one soft offset shadow, hover to the tape tone.",
-      "Every image on the site is inline SVG authored in code; app/icon.svg is the only authored image file and no rasters ship."
+      "Every image on the site is inline SVG authored in code; app/icon.svg and the logo set in public/brand/ are the only authored image files and no rasters ship."
     ],
     "rules": [
       { "name": "The One Accent Field Rule", "body": "The grained accent surface (field-accent) exists only on the rail. Everywhere else the accent appears as a strip, a stroke, a numeral, a plate face or a word, never as a section background. A new section that wants the accent gets a sprocket strip, not a field.", "section": "colors" },

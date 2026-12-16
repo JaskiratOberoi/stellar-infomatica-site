@@ -158,7 +158,7 @@ The state vocabulary as shipped: **tape flag** = the frame in view on the rail; 
 - State is a mark (tape flag, grease tick, tape band, pin and trim), never a colour change or a glow.
 - Sprocket strips are the edge treatment on every transition between the ink field and a char band or the rail.
 - Plates (buttons) are punched metal tags with hole columns, one soft offset shadow, hover to the tape tone.
-- Every image on the site is inline SVG authored in code; `app/icon.svg` is the only authored image file and no rasters ship.
+- Every image on the site is inline SVG authored in code; `app/icon.svg` and the logo set in `public/brand/` are the only authored image files and no rasters ship.
 
 ## Colors
 
@@ -205,7 +205,7 @@ The theme also declares `accent-deep` (#6d4fd6) and `accent-ink` (#1d1440). `acc
 - **Title** (400, 2rem, 0.92): h3 in cells and product page h2s (`What it does`, `Status`, `Works with`). The scale steps around it by context: `ProductFrame` names 2.2rem / 2.5rem at `md`, legal h2 1.9rem, the demo box 1.8rem, governance h3 1.7rem, clinical vector cells 1.6rem, prev / next names 1.4rem, rail frame names 1.25rem.
 - **Body** (400, 1.0625rem, 1.5, Barlow): running copy on trims, in cells and in the footer. Lead paragraphs step to 1.125 to 1.35rem; trim feature lines and provenance drop to 0.9 to 0.95rem with `leading-snug`. Measure is capped at 42 to 60ch on trims and bands, 72 to 80ch on legal and note paragraphs.
 - **Label** (400, 0.8125rem, 0.12em, caps, line-height 1): `label-caps`; nav links, the "Selected · product · platform" readout, platform lines, "Planned", "Illustrative screen with synthetic data", "Last updated", footer meta, the rail's Previous / Next controls, back-links.
-- **Plate** (400, 0.9rem at `md` / 1.05rem at `lg`, 0.14em, caps): the text on plates. Frame numerals on ink, on sprocket strips and on the tick scale use the same family at 0.75 to 0.95rem with 0.1 to 0.16em tracking; the wordmark is 1.35rem at 0.06em with "Infomatica" at weight 300.
+- **Plate** (400, 0.9rem at `md` / 1.05rem at `lg`, 0.14em, caps): the text on plates. Frame numerals on ink, on sprocket strips and on the tick scale use the same family at 0.75 to 0.95rem with 0.1 to 0.16em tracking; the wordmark is 1.35rem at 0.1em with "Stellar" at weight 500 and "Infomatica" at weight 300.
 
 ### Named Rules
 **The One Voice Rule.** Everything that is not running copy is Barlow Condensed in caps. There is no third face, no serif, no italic. The screen vignettes use the same two families at miniature sizes (8 to 11px) with tabular figures for IDs and values.
@@ -250,7 +250,7 @@ Hard corners everywhere. The world's radius token is 2px (`--radius` 2px, `lg` 3
 
 Edges are perforated. Every transition between the ink field and the rail or a char band is a sprocket strip: 0.6 x 0.5rem square holes on a 1.25rem pitch (`sprocket-x`), ink-coloured when cut into accent, accent-coloured when cut into an ink rail frame. Trims carry a finer round perforation in edge at 40% (`perf-x` via `PerfEdge hole="edge"`, 0.625rem tall). Strip heights: 1rem on the rail, page headers, the contact close and the footer; 1.25rem on `ProductFrame`; 0.875rem under the product page window; 0.75rem on rail frames; 0.625rem on trims and the navbar.
 
-Recurring silhouettes: the punched 35mm frame (the `Mark`, `app/icon.svg`, every rail frame), the folded tape strip with a torn foot (`TapeFlag`), the push pin, and the plate with hole columns. Lines are hairlines: 1px borders in spool or spool-light, an accent 1px rule under scene heads, a 1px accent/60 left rule on provenance quotes, and a 1px accent border on the product page's demo box.
+Recurring silhouettes: the punched 35mm frame (every rail frame), the Stellar mark of four discs with a star formed in the space between them (the `Mark`, `app/icon.svg`, source set in `public/brand/`), the folded tape strip with a torn foot (`TapeFlag`), the push pin, and the plate with hole columns. Lines are hairlines: 1px borders in spool or spool-light, an accent 1px rule under scene heads, a 1px accent/60 left rule on provenance quotes, and a 1px accent border on the product page's demo box.
 
 ## Components
 

@@ -49,7 +49,7 @@ Stellar is not a vendor-supplied single-instrument tool nor a generic LIS: it is
 ## Brand Commitments
 
 - Company name: **Stellar Infomatica**. Product names as listed above; "Stellar" prefixes most products, "Nexus", "SMS" and "Asset Tracker" do not carry it in their repos.
-- No logo or brand kit exists; a wordmark and mark are to be created as part of the overhaul (confirmed 2026-10-04).
+- Logo (created 2026-12-16): four discs with a violet four-point star formed in the space between them, beside the wordmark STELLAR INFOMATICA in Barlow. Ink `#0a0a0a`, violet `#8f6bff`. The SVG set (horizontal, stacked, one-line, mark, app icons; light, dark, black, white) lives in `public/brand/`; the site draws it through `Mark` and `Wordmark` in `components/bench/primitives.tsx`. Products sign as "<Product> by Stellar Infomatica" with the same mark.
 - Contact: support@stellarinfomatica.com. Domain: stellarinfomatica.com.
 - Voice across the product family is plain, operational and honest about state; no hype register. Marketing copy may be confident but must stay factual.
 
