@@ -37,11 +37,15 @@ jobs:
           local-dir: ./out/
           server-dir: ./
           protocol: ftps
-          state-name: .ftp-deploy-sync-v2.json
+          # v3: the v2 state file listed folders that no longer exist on the
+          # server, so uploads into them failed with 550. A new state name
+          # makes the action upload everything and create the folders again.
+          state-name: .ftp-deploy-sync-v3.json
           dangerous-clean-slate: false
           exclude: |
             **/.git*
             **/.git*/**
             **/node_modules/**
             **/.ftp-deploy-sync-v2.json
+            **/.ftp-deploy-sync-v3.json
           log-level: standard
