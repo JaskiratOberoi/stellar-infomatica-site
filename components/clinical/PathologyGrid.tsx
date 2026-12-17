@@ -1,4 +1,4 @@
-import { GreaseTick, PerfEdge, Pin } from "@/components/bench/primitives";
+import { Status } from "@/components/ui/primitives";
 
 interface Pathology {
   id: string;
@@ -16,47 +16,22 @@ const pathologies: Pathology[] = [
 ];
 
 export function PathologyGrid() {
-  const live = pathologies.filter((p) => p.state === "committed");
-  const parked = pathologies.filter((p) => p.state === "deferred");
   return (
-    <div>
-      <div className="grid gap-px border border-spool bg-spool md:grid-cols-3">
-        {live.map((p) => (
-          <div key={p.id} className="flex flex-col bg-ink p-6">
-            <div className="flex items-start gap-3">
-              <GreaseTick className="mt-1 shrink-0 text-accent" />
-              <h3 className="text-[1.7rem] text-edge">{p.name}</h3>
-            </div>
-            <p className="mt-3 flex-1 text-edge-dim">{p.description}</p>
-            <ul className="mt-5 flex flex-wrap gap-2">
-              {p.markers.map((m) => (
-                <li key={m} className="label-caps border border-accent/60 px-2 py-1.5 text-accent">{m}</li>
-              ))}
-            </ul>
+    <ul className="grid gap-x-12 md:grid-cols-2">
+      {pathologies.map((p) => (
+        <li key={p.id} className="border-t border-line py-7">
+          <div className="flex items-start justify-between gap-4">
+            <h3 className="text-[1.375rem] leading-snug tracking-[-0.01em]">{p.name}</h3>
+            <Status planned={p.state === "deferred"} />
           </div>
-        ))}
-      </div>
-      {parked.length > 0 && (
-        <div className="mt-8">
-          <div className="h-px w-full bg-edge-dim/50" aria-hidden />
-          <div className="grid grid-cols-1 gap-x-4 gap-y-5 sm:grid-cols-3">
-            {parked.map((p) => (
-              <div key={p.id} className="flex flex-col items-center">
-                <Pin />
-                <div className="-mt-1 w-full border border-spool-light bg-char">
-                  <PerfEdge hole="edge" className="h-2.5 opacity-40" />
-                  <div className="px-4 py-3">
-                    <h3 className="text-[1.4rem] text-edge">{p.name}</h3>
-                    <p className="mt-1.5 text-[0.9rem] text-edge-dim">{p.description}</p>
-                    <p className="label-caps mt-3 text-edge-dim">Planned · {p.markers.join(", ")}</p>
-                  </div>
-                  <PerfEdge hole="edge" className="h-2.5 opacity-40" />
-                </div>
-              </div>
+          <p className="mt-2 max-w-[52ch] text-dim">{p.description}</p>
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {p.markers.map((m) => (
+              <li key={m} className="rounded-[0.375rem] border border-line bg-surface px-2.5 py-1 text-[0.9rem] font-medium">{m}</li>
             ))}
-          </div>
-        </div>
-      )}
-    </div>
+          </ul>
+        </li>
+      ))}
+    </ul>
   );
 }

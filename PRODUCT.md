@@ -26,7 +26,7 @@ Stellar is not a vendor-supplied single-instrument tool nor a generic LIS: it is
 - Products the site must showcase (confirmed 2026-10-04), with their truth sources on X:\:
   - **Stellar Infinity**, Laboratory Command Centre: modern LIS layer over the Noble lab database; .NET 9 API + React SPA; ordering, accessioning, worksheets, result entry, report PDFs in three paper modes, client letterheads, WhatsApp report delivery, B2B/B2C billing and rate lists, Smart Reports, sub-franchise accounts, ten roles. (X:\Stellar-Infinity)
   - **Stellar Synapse**, instrument interfacing middleware: Electron desktop app for Windows lab PCs; connects analyzers (Maglumi, MAGICL, Beckman, Mindray, Horiba, Autobio, Getein, Roche and others) over TCP/serial, decodes ASTM/HL7/vendor protocols, auto-maps analytes to LIS tests, writes results to the LIS, queues offline, LAN auto-discovery, per-lab presets, OTA updates, realtime telemetry to Infinity. (X:\Stellar-Synapse)
-  - **Stellar Telo**, LIS worksheet and billing layer on the Noble database, plus the Listec integration service that exposes worksheet reports and lookups over HTTP. (X:\Stellar Telo)
+  - **Affinity**, the client-side LIS: billing, worksheet and reporting for external labs, one deployment per lab on the lab's own database, with direct integration with Infinity. Forked from Stellar Telo in October 2026 (formerly "Telo OEM"). On 2026-12-17 the owner asked for Affinity to replace Stellar Telo on the site. (X:\Telo OEM)
   - **Nexus**, genomics dashboard: Teller (LIS counter, reports, scheduler), Lab (technician view scoped to units and machines), Admin (units, machines, kits, parameters, parameter-to-machine mapping, inventory, users, daily validation); web app plus a Windows thin client. (X:\Stellar-Shark)
   - **Stellar Polaris**, LIS automation: browser-automation bot that reads worksheet grids and auto-authenticates in-range results for defined tests (Vitamin B12, Vitamin D, Total IgE) under strict gates, with a background scheduler and an append-only audit trail. (X:\Stellar-Polaris)
   - **Stellar BioSentry**, prenatal screening engine: first-trimester dual marker, second-trimester quad marker, twin pregnancies with chorionicity-specific medians, IVF correction, maternal weight, ethnicity, smoking and diabetes covariates; risk for Trisomy 21, 18/13, neural tube defects; SOPs and regulatory packs exist. (X:\stellar-infomatica-prenatal-screener)
@@ -42,20 +42,20 @@ Stellar is not a vendor-supplied single-instrument tool nor a generic LIS: it is
 ## Capabilities and Constraints
 
 - Stack is fixed: Next.js 16 app router, React 19, Tailwind v4, shadcn primitives, framer-motion, static export with unoptimized images. No server components that need a runtime; every route must prerender.
-- Every push to main deploys to production with a clean-slate FTP sync. Nothing experimental lands on main unbuilt.
+- Every push to main deploys to production by FTP sync. Nothing experimental lands on main unbuilt.
 - The existing routes `/clinical`, `/privacy`, `/terms`, `/disclaimer` carry legal and clinical copy for BioSentry that must survive (moved, not lost). The legal pages describe an on-premise, no-telemetry posture for the prenatal software; do not extend that claim to products that do sync to the cloud (Synapse telemetry, SMS integration API).
 - Undecided: pricing, licensing model, whether any public demo URL exists, and whether individual products get their own routes beyond the suite page. Record, do not invent.
 
 ## Brand Commitments
 
 - Company name: **Stellar Infomatica**. Product names as listed above; "Stellar" prefixes most products, "Nexus", "SMS" and "Asset Tracker" do not carry it in their repos.
-- Logo (created 2026-12-16): four discs with a violet four-point star formed in the space between them, beside the wordmark STELLAR INFOMATICA in Barlow. Ink `#0a0a0a`, violet `#8f6bff`. The SVG set (horizontal, stacked, one-line, mark, app icons; light, dark, black, white) lives in `public/brand/`; the site draws it through `Mark` and `Wordmark` in `components/bench/primitives.tsx`. Products sign as "<Product> by Stellar Infomatica" with the same mark.
+- Logo (created 2026-12-16): four discs with a violet four-point star formed in the space between them, beside the wordmark STELLAR INFOMATICA in Barlow. Ink `#0a0a0a`, violet `#8f6bff`. The SVG set (horizontal, stacked, one-line, mark, app icons; light, dark, black, white) lives in `public/brand/`; the site draws it through `Mark` and `Wordmark` in `components/ui/primitives.tsx`. Products sign as "<Product> by Stellar Infomatica" with the same mark.
 - Contact: support@stellarinfomatica.com. Domain: stellarinfomatica.com.
 - Voice across the product family is plain, operational and honest about state; no hype register. Marketing copy may be confident but must stay factual.
 
 ## Evidence on Hand
 
-- Real feature inventories, screens, SOPs and documentation for every product exist in the repos listed above; demonstration data on the site may mirror them truthfully.
+- Real feature inventories, screens, SOPs and documentation for every product exist in the repos listed above; demonstration data on the site may mirror them truthfully. Since 2026-12-17 the site shows real captures of the running systems (`public/shots/`) for Synapse, Infinity, Polaris, BioSentry, Sense and Matter, with names, sample IDs, client codes and money figures blurred, and an Affinity screen from its demonstration deployment (invented data); the other five systems have no capture yet and show none.
 - Real operating scale behind the suite: one lab network of roughly 90 business units across north India, 55 tracked materials, a 69-million-row results history replicated for analytics, ten LIS roles. These are facts about the proving ground, not customer counts.
 - No testimonials, customer logos, pricing, certifications or benchmarks exist for public use; do not fabricate any. NABL and ISO references in old copy are unverified and must not be presented as held certifications.
 - The old site's prenatal copy, legal pages, and the cyan/fuchsia dark look are evidence of the former single-product positioning, not authority for the new one.

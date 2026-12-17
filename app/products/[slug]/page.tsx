@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { GROUPS, PRODUCTS, bySlug, frameNo } from "@/lib/products";
-import { ScaledScreen } from "@/components/bench/ScaledScreen";
-import { ScreenFor } from "@/components/screens";
-import { ArrowLeft, ArrowRight, GreaseTick, PerfEdge, Pin, PlateAnchor, PlateLink, TapeBand } from "@/components/bench/primitives";
-import { DEMO_MAILTO } from "@/components/layout/Navbar";
-
-export const dynamicParams = false;
+import { GROUPS, PRODUCTS, bySlug } from "@/lib/products";
+import { shotsFor } from "@/lib/shots";
+import { DEMO_MAILTO, shortName } from "@/lib/site";
+import { Window } from "@/components/desk/Window";
+import { DeskFile } from "@/components/desk/DeskFile";
+import { AppTile } from "@/components/desk/ProductIcon";
+import { ArrowLeft, ArrowRight, ArrowUpRight, BackLink, ButtonAnchor, ButtonLink, CONTAINER, Check, Status } from "@/components/ui/primitives";
 
 export function generateStaticParams() {
   return PRODUCTS.map((p) => ({ slug: p.slug }));
@@ -17,152 +18,101 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const p = bySlug(slug);
   if (!p) return {};
-  return {
-    title: `${p.name} — ${p.short}`,
-    description: p.summary,
-    openGraph: { title: `${p.name} | Stellar Infomatica`, description: p.summary },
-  };
+  return { title: `${p.name} — ${p.short}`, description: p.summary };
 }
 
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const p = bySlug(slug);
   if (!p) notFound();
-  const group = GROUPS[p.group];
-  const prev = PRODUCTS.find((x) => x.frame === p.frame - 1);
-  const next = PRODUCTS.find((x) => x.frame === p.frame + 1);
-  const committed = p.marks.filter((m) => m.mark === "committed");
-  const deferred = p.marks.filter((m) => m.mark === "deferred");
+
+  const shots = shotsFor(p.slug);
+  const i = PRODUCTS.findIndex((x) => x.slug === p.slug);
+  const prev = PRODUCTS[(i - 1 + PRODUCTS.length) % PRODUCTS.length];
+  const next = PRODUCTS[(i + 1) % PRODUCTS.length];
+  const related = p.related.map(bySlug).filter((x) => x !== undefined);
+  const file = `${shortName(p.name).replace(/\s+/g, "-")}.app`;
 
   return (
-    <>
-      {/* Frame header on the accent field */}
-      <section className="bg-char">
-        <PerfEdge hole="ink" className="h-4 bg-accent" />
-        <div className="mx-auto max-w-[80rem] px-4 py-10 sm:px-6 md:py-14">
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-            <Link href="/#products" className="label-caps inline-flex items-center gap-1.5 text-edge-dim hover:text-edge"><ArrowLeft /> All products</Link>
-            <span className="label-caps text-edge-dim">{group.scene} · {group.title}</span>
-          </div>
-          <div className="mt-6 flex flex-wrap items-end gap-x-8 gap-y-4">
-            <span className="font-display text-[clamp(4rem,12vw,8rem)] font-light leading-[0.8] text-accent tabular">{frameNo(p.frame)}</span>
-            <div>
-              <h1 className="text-[clamp(2.6rem,7vw,5rem)] font-medium text-edge">{p.name}</h1>
-              <p className="label-caps mt-3 text-edge-dim">{p.short} · {p.platform}</p>
-            </div>
-          </div>
-        </div>
-        <PerfEdge hole="ink" className="h-4 bg-accent" />
-      </section>
+    <div className={`${CONTAINER} space-y-8 pb-10 pt-4 md:space-y-10`}>
+      <BackLink href="/#index">All systems</BackLink>
 
-      {/* The big punched window */}
-      <section className="mx-auto -mt-0 max-w-[80rem] px-4 sm:px-6">
-        <div className="bg-char">
-          <div className="p-3 sm:p-5">
-            <div className="bg-punch p-2 shadow-[inset_0_0_0_1px_rgba(0,0,0,0.25)] sm:p-3">
-              <ScaledScreen designWidth={720} aspect={16 / 10}>
-                <ScreenFor slug={p.slug} />
-              </ScaledScreen>
-            </div>
-            <p className="label-caps mt-3 text-edge-dim">Illustrative screen with synthetic data</p>
-          </div>
-          <PerfEdge hole="ink" className="h-3.5 bg-accent" />
-        </div>
-      </section>
-
-      {/* Copy and features */}
-      <section className="mx-auto mt-14 grid max-w-[80rem] gap-12 px-4 sm:px-6 lg:grid-cols-[1.1fr_1fr]">
+      <Window
+        title={file}
+        meta={GROUPS[p.group].title}
+        status={p.provenance}
+        className="window-in !mt-2"
+        bodyClassName="grid gap-10 px-6 py-10 sm:px-12 sm:py-14 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]"
+      >
         <div>
-          <p className="text-[1.25rem] leading-relaxed text-edge md:text-[1.35rem]">{p.summary}</p>
-          <p className="mt-6 border-l border-accent/60 pl-4 text-edge-dim">{p.provenance}</p>
-
-          <h2 className="mt-12 text-[2rem] text-edge">What it does</h2>
-          <ul className="mt-5 divide-y divide-spool border-y border-spool">
-            {p.features.map((f) => (
-              <li key={f} className="flex gap-4 py-3 text-edge">
-                <GreaseTick className="mt-0.5 shrink-0 text-accent" />
-                <span>{f}</span>
-              </li>
-            ))}
-          </ul>
+          <div className="flex items-center gap-4">
+            <AppTile name={p.slug} size="lg" />
+            <p className="label-caps text-violet-deep">{p.short}</p>
+          </div>
+          <h1 className="mt-6 text-[clamp(2.25rem,5vw,3.5rem)]">{p.name}</h1>
+          <p className="mt-6 max-w-[60ch] text-[1.0625rem] text-dim">{p.summary}</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <ButtonAnchor href={DEMO_MAILTO}>Request a demo <ArrowUpRight /></ButtonAnchor>
+            {p.slug === "biosentry" && <ButtonLink href="/clinical" tone="secondary">Read the clinical logic</ButtonLink>}
+          </div>
         </div>
-
-        <aside className="space-y-10">
-          <div>
-            <h2 className="text-[2rem] text-edge">Status</h2>
-            <ul className="mt-5 space-y-3">
-              {committed.map((m) => (
-                <li key={m.label} className="flex items-center gap-3 border border-spool-light bg-char px-4 py-3">
-                  <GreaseTick className="shrink-0 text-accent" />
-                  <span className="text-edge">{m.label}</span>
-                  <TapeBand className="ml-auto" />
-                </li>
-              ))}
-            </ul>
-            {deferred.length > 0 && (
-              <>
-                <div className="mt-6 h-px w-full bg-edge-dim/50" aria-hidden />
-                <ul className="grid grid-cols-1 gap-x-4 gap-y-5 sm:grid-cols-2">
-                  {deferred.map((m) => (
-                    <li key={m.label} className="flex flex-col items-center">
-                      <Pin />
-                      <div className="-mt-1 w-full border border-spool-light bg-char">
-                        <PerfEdge hole="edge" className="h-2.5 opacity-40" />
-                        <p className="px-3 py-2.5 text-[0.9rem] leading-snug text-edge">{m.label}</p>
-                        <p className="label-caps px-3 pb-2.5 text-edge-dim">Planned</p>
-                        <PerfEdge hole="edge" className="h-2.5 opacity-40" />
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              </>
-            )}
+        <dl className="self-start rounded-[0.75rem] border border-line bg-surface text-[0.9375rem]">
+          <div className="border-b border-line px-5 py-4">
+            <dt className="label-caps text-dim">Runs on</dt>
+            <dd className="mt-1.5 font-medium">{p.platform}</dd>
           </div>
-
-          <div>
-            <h2 className="text-[2rem] text-edge">Works with</h2>
-            <ul className="mt-5 grid gap-px border border-spool bg-spool">
-              {p.related.map((slug) => {
-                const r = bySlug(slug)!;
-                return (
-                  <li key={slug}>
-                    <Link href={`/products/${slug}`} className="group flex items-baseline gap-4 bg-ink px-4 py-3 hover:bg-char">
-                      <span className="font-display text-[0.9rem] tracking-[0.14em] text-accent">{frameNo(r.frame)}</span>
-                      <span className="text-edge">{r.name}</span>
-                      <span className="label-caps ml-auto text-edge-dim group-hover:text-accent">{r.short}</span>
-                    </Link>
+          <div className="px-5 py-4">
+            <dt className="label-caps text-dim">Status</dt>
+            <dd className="mt-2">
+              <ul className="space-y-2.5">
+                {p.marks.map((m) => (
+                  <li key={m.label} className="flex items-start justify-between gap-4">
+                    <span>{m.label}</span>
+                    <Status planned={m.mark === "deferred"} />
                   </li>
-                );
-              })}
-            </ul>
+                ))}
+              </ul>
+            </dd>
           </div>
+        </dl>
+      </Window>
 
-          <div className="border border-accent p-6">
-            <h2 className="text-[1.8rem] text-edge">See it in a demonstration</h2>
-            <p className="mt-3 text-edge-dim">Tell us about your laboratory and we will walk you through {p.name} on a staging system that mirrors production.</p>
-            <PlateAnchor href={DEMO_MAILTO} className="mt-5 w-full">Request a demonstration</PlateAnchor>
-          </div>
-        </aside>
-      </section>
+      {shots.map((s) => (
+        <Window key={s.src} dark title={`${shortName(p.name)} · ${s.title}`} meta={s.note ?? "Live screen, details blurred"}>
+          <Image src={s.src} alt={s.alt} width={s.width} height={s.height} sizes="(min-width: 1280px) 74rem, 100vw" className="block h-auto w-full" priority={s === shots[0]} />
+        </Window>
+      ))}
 
-      {/* Prev / next on the rail */}
-      <nav className="mx-auto mt-20 grid max-w-[80rem] gap-px border border-spool bg-spool px-0 sm:grid-cols-2" aria-label="Neighbouring products">
-        {prev ? (
-          <Link href={`/products/${prev.slug}`} className="group flex items-center gap-4 bg-ink p-5 hover:bg-char">
-            <span className="label-caps inline-flex items-center gap-1.5 text-edge-dim"><ArrowLeft /> {frameNo(prev.frame)}</span>
-            <span className="font-display text-[1.4rem] uppercase text-edge group-hover:text-accent">{prev.name}</span>
-          </Link>
-        ) : <span className="bg-ink p-5" />}
-        {next ? (
-          <Link href={`/products/${next.slug}`} className="group flex items-center justify-end gap-4 bg-ink p-5 hover:bg-char">
-            <span className="font-display text-[1.4rem] uppercase text-edge group-hover:text-accent">{next.name}</span>
-            <span className="label-caps inline-flex items-center gap-1.5 text-edge-dim">{frameNo(next.frame)} <ArrowRight /></span>
-          </Link>
-        ) : <span className="bg-ink p-5" />}
+      <Window title="What it does" meta={`${p.features.length} items`} bodyClassName="px-2 py-2 sm:px-4">
+        <ul className="grid md:grid-cols-2 md:gap-x-4">
+          {p.features.map((f) => (
+            <li key={f} className="flex gap-3 border-b border-line px-3 py-4 last:border-b-0 sm:px-4">
+              <Check className="mt-1 shrink-0 text-violet-deep" />
+              <span>{f}</span>
+            </li>
+          ))}
+        </ul>
+      </Window>
+
+      {related.length > 0 && (
+        <section aria-labelledby="related-h" className="pt-2">
+          <h2 id="related-h" className="label-caps text-dim">Works alongside</h2>
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {related.map((r) => <li key={r.slug}><DeskFile product={r} /></li>)}
+          </ul>
+        </section>
+      )}
+
+      <nav aria-label="More systems" className="grid gap-4 border-t border-ink/15 pt-6 sm:grid-cols-2">
+        <Link href={`/products/${prev.slug}`} className="group flex min-h-16 items-center gap-3 rounded-[0.75rem] border border-ink/10 bg-white px-5 py-4 transition-colors duration-150 hover:border-ink/40">
+          <ArrowLeft className="text-dim group-hover:text-ink" />
+          <span><span className="label-caps block text-dim">Previous</span><span className="font-medium">{prev.name}</span></span>
+        </Link>
+        <Link href={`/products/${next.slug}`} className="group flex min-h-16 items-center justify-end gap-3 rounded-[0.75rem] border border-ink/10 bg-white px-5 py-4 text-right transition-colors duration-150 hover:border-ink/40">
+          <span><span className="label-caps block text-dim">Next</span><span className="font-medium">{next.name}</span></span>
+          <ArrowRight className="text-dim group-hover:text-ink" />
+        </Link>
       </nav>
-      <div className="mx-auto mt-6 max-w-[80rem] px-4 sm:px-6">
-        <PlateLink href="/#products" tone="secondary">All products</PlateLink>
-      </div>
-    </>
+    </div>
   );
 }

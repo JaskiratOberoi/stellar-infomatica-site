@@ -1,324 +1,459 @@
 ---
 name: Stellar Infomatica
-description: A diagnostic lab's twelve-product suite shown as frames on one cutting-bench select rail
+description: A laboratory software suite shown as a desktop: a warm grey desk, white windows, app icons, a dock, and real product screens
 colors:
-  ink: "#0a0a0a"
-  char: "#1a1a1a"
-  spool: "#2e2e2e"
-  spool-light: "#3d3d3d"
-  accent: "#8f6bff"
-  tape: "#a98cff"
-  punch: "#ffffff"
-  edge: "#f2f2f2"
-  edge-dim: "#b8b8b8"
+  violet: "#8f6bff"
+  violet-deep: "#5b3fd0"
+  mist: "#f1edff"
+  ink: "#0b0b0c"
+  desk: "#ebe7ee"
+  surface: "#f6f4f0"
+  white: "#ffffff"
+  dim: "#5d5b64"
+  dim-on-ink: "#c6c4cf"
+  line: "#e2dfd9"
+  screen: "#0c0d10"
+  screen-bar: "#15161a"
 typography:
   display:
-    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
-    fontSize: "clamp(2.8rem, 6.6vw, 4.6rem)"
-    fontWeight: 500
-    lineHeight: 0.92
-    letterSpacing: "0.01em"
-  numeral:
-    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
-    fontSize: "clamp(4rem, 12vw, 8rem)"
-    fontWeight: 300
-    lineHeight: 0.8
-    letterSpacing: "normal"
-  headline:
-    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
-    fontSize: "clamp(2.6rem, 4.5vw, 3.4rem)"
+    fontFamily: "Geist, Inter, system-ui, sans-serif"
+    fontSize: "clamp(2.25rem, 5vw, 3.5rem)"
     fontWeight: 400
-    lineHeight: 0.92
-    letterSpacing: "0.01em"
+    lineHeight: 1.04
+    letterSpacing: "-0.04em"
+  headline:
+    fontFamily: "Geist, Inter, system-ui, sans-serif"
+    fontSize: "clamp(1.75rem, 3.2vw, 2.5rem)"
+    fontWeight: 400
+    lineHeight: 1.04
+    letterSpacing: "-0.04em"
   title:
-    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
+    fontFamily: "Geist, Inter, system-ui, sans-serif"
+    fontSize: "1.5rem"
+    fontWeight: 500
+    lineHeight: 1.2
+    letterSpacing: "-0.02em"
+  subtitle:
+    fontFamily: "Geist, Inter, system-ui, sans-serif"
+    fontSize: "1.375rem"
+    fontWeight: 500
+    lineHeight: 1.2
+    letterSpacing: "-0.02em"
+  numeral:
+    fontFamily: "Geist, Inter, system-ui, sans-serif"
     fontSize: "2rem"
     fontWeight: 400
-    lineHeight: 0.92
-    letterSpacing: "0.01em"
-  body:
-    fontFamily: "Barlow, system-ui, sans-serif"
+    lineHeight: 1
+    letterSpacing: "-0.04em"
+    fontFeature: "\"tnum\" 1"
+  lead:
+    fontFamily: "Geist, Inter, system-ui, sans-serif"
     fontSize: "1.0625rem"
     fontWeight: 400
-    lineHeight: 1.5
+    lineHeight: 1.55
+    letterSpacing: "normal"
+  body:
+    fontFamily: "Geist, Inter, system-ui, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 400
+    lineHeight: 1.55
+    letterSpacing: "normal"
+  small:
+    fontFamily: "Geist, Inter, system-ui, sans-serif"
+    fontSize: "0.9375rem"
+    fontWeight: 400
+    lineHeight: 1.55
+    letterSpacing: "normal"
+  chrome:
+    fontFamily: "Geist, Inter, system-ui, sans-serif"
+    fontSize: "0.8125rem"
+    fontWeight: 500
+    lineHeight: 1.25
     letterSpacing: "normal"
   label:
-    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
-    fontSize: "0.8125rem"
-    fontWeight: 400
-    lineHeight: 1
-    letterSpacing: "0.12em"
-  plate:
-    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
-    fontSize: "0.9rem"
-    fontWeight: 400
+    fontFamily: "Geist Mono, ui-monospace, SF Mono, Menlo, monospace"
+    fontSize: "0.6875rem"
+    fontWeight: 500
+    lineHeight: 1.3
+    letterSpacing: "0.07em"
+  wordmark:
+    fontFamily: "Barlow, system-ui, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 600
     lineHeight: 1
     letterSpacing: "0.14em"
 rounded:
-  none: "0px"
-  hairline: "2px"
+  focus: "4px"
+  chip: "0.375rem"
+  button: "0.4375rem"
+  tile-sm: "0.5rem"
+  shot: "0.625rem"
+  tile: "0.6875rem"
+  panel: "0.75rem"
+  window: "0.875rem"
+  card: "1.125rem"
+  full: "9999px"
 spacing:
-  perf: "0.625rem"
-  frame-gap: "0.75rem"
   gutter: "1rem"
   gutter-sm: "1.5rem"
-  cell: "1.75rem"
-  scene: "6rem"
-  scene-lg: "7rem"
+  card-gap: "1rem"
+  window-gap: "2rem"
+  window-gap-md: "3rem"
+  window-pad: "2.5rem 1.5rem"
+  window-pad-sm: "3.5rem 3rem"
+  title-bar: "2.5rem"
+  menu-bar: "3rem"
+  container: "76rem"
+  desk: "96rem"
 components:
-  plate-primary:
-    backgroundColor: "{colors.accent}"
-    textColor: "{colors.ink}"
-    typography: "{typography.plate}"
-    rounded: "{rounded.none}"
-    padding: "0 2.25rem"
-    height: "2.75rem"
-  plate-primary-hover:
-    backgroundColor: "{colors.tape}"
-    textColor: "{colors.ink}"
-  plate-primary-lg:
-    backgroundColor: "{colors.accent}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.none}"
-    padding: "0 3rem"
-    height: "3.5rem"
-  plate-secondary:
-    backgroundColor: "transparent"
-    textColor: "{colors.accent}"
-    typography: "{typography.plate}"
-    rounded: "{rounded.none}"
-    padding: "0 2.25rem"
-    height: "2.75rem"
-  plate-secondary-hover:
-    backgroundColor: "{colors.accent}"
-    textColor: "{colors.ink}"
-  plate-ink:
+  button-primary:
     backgroundColor: "{colors.ink}"
-    textColor: "{colors.accent}"
-    typography: "{typography.plate}"
-    rounded: "{rounded.none}"
-    padding: "0 2.25rem"
+    textColor: "{colors.white}"
+    typography: "{typography.small}"
+    rounded: "{rounded.button}"
+    padding: "0.5rem 1rem"
     height: "2.75rem"
-  plate-ink-hover:
+  button-primary-hover:
+    backgroundColor: "{colors.violet-deep}"
+    textColor: "{colors.white}"
+  button-primary-sm:
     backgroundColor: "{colors.ink}"
-    textColor: "{colors.tape}"
-  window:
-    backgroundColor: "{colors.punch}"
+    textColor: "{colors.white}"
+    typography: "{typography.chrome}"
+    rounded: "{rounded.button}"
+    padding: "0.25rem 0.75rem"
+    height: "2rem"
+  button-secondary:
+    backgroundColor: "{colors.white}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.none}"
-    padding: "0.375rem"
-  trim:
-    backgroundColor: "{colors.char}"
-    textColor: "{colors.edge}"
+    rounded: "{rounded.button}"
+    padding: "0.5rem 1rem"
+    height: "2.75rem"
+  button-accent-lg:
+    backgroundColor: "{colors.violet-deep}"
+    textColor: "{colors.white}"
     typography: "{typography.body}"
-    rounded: "{rounded.none}"
-    padding: "0.625rem 0.75rem"
-  tape-band:
-    backgroundColor: "{colors.tape}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.none}"
-    padding: "0.25rem 0.625rem"
-  nav-link:
-    backgroundColor: "transparent"
-    textColor: "{colors.edge-dim}"
-    typography: "{typography.label}"
-    padding: "0 0 0.25rem 0"
-  nav-link-hover:
-    textColor: "{colors.edge}"
-  nav-link-current:
-    textColor: "{colors.edge}"
-  cell:
+    rounded: "{rounded.button}"
+    padding: "0.75rem 1.25rem"
+    height: "3rem"
+  button-accent-hover:
     backgroundColor: "{colors.ink}"
-    textColor: "{colors.edge}"
-    rounded: "{rounded.none}"
-    padding: "{spacing.cell}"
-  header-band:
-    backgroundColor: "{colors.char}"
-    textColor: "{colors.edge}"
-    rounded: "{rounded.none}"
-    padding: "2.5rem 0"
+    textColor: "{colors.white}"
+  window:
+    backgroundColor: "{colors.white}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.window}"
+  window-title-bar:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    typography: "{typography.chrome}"
+    height: "2.5rem"
+    padding: "0 0.875rem"
+  window-status:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.dim}"
+    typography: "{typography.label}"
+    padding: "0.625rem 1rem"
+  window-dark:
+    backgroundColor: "{colors.screen}"
+    textColor: "{colors.white}"
+    rounded: "{rounded.window}"
+  window-dark-title-bar:
+    backgroundColor: "{colors.screen-bar}"
+    textColor: "{colors.white}"
+    height: "2.5rem"
+  app-tile:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.white}"
+    rounded: "{rounded.tile}"
+    size: "2.75rem"
+  app-tile-sm:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.white}"
+    rounded: "{rounded.tile-sm}"
+    size: "2rem"
+  app-tile-lg:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.white}"
+    rounded: "{rounded.window}"
+    size: "3.5rem"
+  app-tile-hover:
+    backgroundColor: "{colors.violet-deep}"
+    textColor: "{colors.white}"
+  app-tile-violet:
+    backgroundColor: "{colors.violet-deep}"
+    textColor: "{colors.white}"
+    rounded: "{rounded.tile}"
+    size: "2.75rem"
+  app-tile-paper:
+    backgroundColor: "{colors.white}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.tile}"
+    size: "2.75rem"
+  desk-file-name-hover:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.white}"
+    typography: "{typography.chrome}"
+    rounded: "0.3125rem"
+    padding: "0.125rem 0.375rem"
+  dock:
+    backgroundColor: "rgba(255, 255, 255, 0.85)"
+    rounded: "{rounded.card}"
+    padding: "0.5rem 0.625rem"
+  dock-tooltip:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.white}"
+    rounded: "{rounded.chip}"
+    padding: "0.25rem 0.5rem"
+  menu-bar:
+    backgroundColor: "rgba(236, 232, 226, 0.85)"
+    textColor: "{colors.ink}"
+    typography: "{typography.chrome}"
+    height: "3rem"
+  menu-link-hover:
+    backgroundColor: "rgba(11, 11, 12, 0.07)"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.chip}"
+    padding: "0.375rem 0.625rem"
+  status-available:
+    backgroundColor: "{colors.mist}"
+    textColor: "{colors.violet-deep}"
+    typography: "{typography.label}"
+    rounded: "{rounded.full}"
+    padding: "0.25rem 0.625rem"
+  status-planned:
+    backgroundColor: "transparent"
+    textColor: "{colors.dim}"
+    typography: "{typography.label}"
+    rounded: "{rounded.full}"
+    padding: "0.25rem 0.625rem"
+  marker-chip:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.chip}"
+    padding: "0.25rem 0.625rem"
+  list-group-row:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    typography: "{typography.label}"
+    padding: "0.625rem 1.5rem"
+  list-row-hover:
+    backgroundColor: "{colors.mist}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.tile-sm}"
+    padding: "0.875rem 1.5rem"
+  card:
+    backgroundColor: "{colors.white}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.card}"
+    padding: "1.75rem"
+  card-ink:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.white}"
+    rounded: "{rounded.card}"
+    padding: "1.75rem"
+  card-violet:
+    backgroundColor: "{colors.violet-deep}"
+    textColor: "{colors.white}"
+    rounded: "{rounded.card}"
+    padding: "1.75rem"
+  spec-panel:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    typography: "{typography.small}"
+    rounded: "{rounded.panel}"
+    padding: "1rem 1.25rem"
 ---
 
 # Design System: Stellar Infomatica
 
 ## Overview
 
-**Creative North Star: "The Cutting Bench Rail"**
+**Creative North Star: "The Desk"**
 
-The site is a film editor's cutting bench. An ink-black field is the bench top; one grained purple rail with square sprocket holes runs full-bleed across it and holds the twelve products as numbered frames; the product screens live only inside punched white windows cut into those frames; and what the visitor needs to know about state is a physical mark on the material rather than a hue or a badge. The world was chosen as a refusal of the healthcare-SaaS hero-plus-feature-grid, and the build keeps that refusal: there is no hero image, no icon feature grid, no gradient wash, no logo wall. The direction contract that governed the build is emitted verbatim as the first child of `<body>` in `app/layout.tsx`; its OWN-WORLD line still says "grain-accent rail" and the surface brief says "grain-orange". That wording is historical. The accent shipped as purple and the token is named `accent`; nothing orange remains in the build.
+The site is drawn as a computer desktop. The page ground is a violet-tinted grey desk: a fixed layer with a violet glow from the lower right, a paler one from the upper left and a white pool in the middle. A thin menu bar sits across the top, a dock sits at the bottom centre, the twelve products are app icons, and every block of content is a window with a title bar. The product screens shown are masked captures of the running systems, placed inside dark windows.
 
-Density is editorial and physical, and the register is industry-facing rather than filmic. Large condensed caps headlines sit hard on 0.92 line-height; frame numerals (01 to 12) ride the sprocket strips and the tick scale; running copy is carried on trims (bordered strips with perforated edges), on char bands, or inside windows. The page vocabulary is the laboratory's: "Products", "Why Stellar", "Clinical logic", "Request a demonstration", "Governance", "Roadmap", "Status", "Works with". A fixed film-grain layer (`.grain`, 7% overlay, static) sits over the whole page and a coarser grain is baked into the rail's accent field, so the materials read as paper and tape rather than flat fills. Motion is restrained to the physical: the rail scrubs with native inertia and scroll-snap, drag-scrubs under the mouse, the tape flag springs to the frame in view, and plates shift tone on hover. Nothing swings, tilts, pulses or glows.
+The look is quiet and plain: white windows with a hairline border and one soft shadow, ink text, a single typeface (Geist) at regular weight for headings, and one accent (violet) used for links, checks, the "Available" state and one or two filled surfaces. Small mono capitals (Geist Mono) are used for the desktop's own lettering: window meta, status lines, column headers and field labels.
 
-The state vocabulary as shipped: **tape flag** = the frame in view on the rail; **grease tick** = an available feature or a governance capability; **tape band reading "Available"** = a released capability on a product page; **pin plus perforated trim captioned "Planned"** = a roadmap item (home roadmap section and product pages). Status colours (green, amber, red, blue) exist only inside the miniature product screens, where they depict the product's own UI.
+Motion is short. The first window on a page fades and rises in once (320ms). Hover lifts an app tile, zooms a screenshot slightly or nudges an arrow; buttons and tiles scale down on press. Under `prefers-reduced-motion` all animation and transitions are switched off. This design replaced the earlier "Plate Map" build (violet field, twelve wells); none of that vocabulary remains in the code.
 
 **Key Characteristics:**
-- One field (ink), one accent (purple, with a lighter tape tone), charcoal steps for bands, trims and hairlines, and white reserved for punched windows.
-- The grained accent surface appears once, on the rail; everywhere else the accent is a sprocket strip, a stroke, a numeral, a plate face or a word.
-- One family at two widths: Barlow Condensed caps for display, headlines, numerals, labels and plates; Barlow sentence case for running copy.
-- State is a mark (tape flag, grease tick, tape band, pin and trim), never a colour change or a glow.
-- Sprocket strips are the edge treatment on every transition between the ink field and a char band or the rail.
-- Plates (buttons) are punched metal tags with hole columns, one soft offset shadow, hover to the tape tone.
-- Every image on the site is inline SVG authored in code; `app/icon.svg` and the logo set in `public/brand/` are the only authored image files and no rasters ship.
+- One ground: the warm grey desk. Content sits in white windows on top of it; there are no full-bleed colour bands.
+- One accent. Violet-deep carries text-size accents on light surfaces; the lighter violet is the star in the mark, text selection and the desk tint.
+- Every content block is a window: three grey dots, a centred title, mono-caps meta, optional mono-caps status line.
+- Products are app icons: an ink rounded tile with a single-stroke glyph, used on the desk, in lists and in the dock.
+- Product screens are real captures registered in `lib/shots.ts`, shown inside dark windows or dark-backed thumbnails.
+- Geist for everything, Geist Mono for caps labels, Barlow only in the wordmark.
+- Headings are weight 400 with -0.04em tracking; emphasis comes from size, not weight.
 
 ## Colors
 
-A one-accent palette on a near-black field: three charcoal steps carry bands, trims and hairlines; one purple accent with a lighter tape tone marks the rail, the strips and every interactive stroke; white appears only as the punched window.
+A warm-neutral palette with one violet accent: grey desk, off-white surfaces, near-black ink.
 
 ### Primary
-- **Accent** (`{colors.accent}`): the rail field (grained via `field-accent`), every sprocket strip between ink and a char band, primary plate faces, the frame numerals on ink, grease ticks, the scene word in every section head and the hairline beneath it, the current-page nav underline, the one highlighted line of the hero headline, the email address, the secondary plate stroke and text, the provenance quote's left rule, focus rings, selection, the scrollbar thumb and the caret. Inside the screen vignettes it is the product's brand colour: the title-bar dot, the primary button, the active tab underline and chart bars.
-- **Tape** (`{colors.tape}`): the hover state of every accent thing (primary plate faces, accent links, ink-plate text) and the body of the tape flag and tape band. It never appears at rest on a surface.
+- **Violet** (`{colors.violet}`): the star in the mark, text selection, the start of the one violet gradient card, the two radial tints on the desk (20% and 8% alpha), and the median line and patient dot inside the MoM chart. It is not used for text on light surfaces.
+- **Violet Deep** (`{colors.violet-deep}`): the accent at text size on white and surface: arrow links, feature check marks, the "Available" badge text and dot, the menu bar status dot, the caret, the focus outline, the range slider. It is the hover fill of the primary button and of a desk file's tile, the fill of the accent button and of the dock's mail tile, and the end of the violet gradient card.
+- **Mist** (`{colors.mist}`): the pale violet behind the "Available" badge and the hover fill of a row in the systems list.
 
 ### Neutral
-- **Ink** (`{colors.ink}`): the page field, text on accent, the hole colour of sprockets cut into accent, the rail frames, the cells of every hairline grid, the navbar at 95%.
-- **Char** (`{colors.char}`): the bench's one raised band. Page headers on product, clinical and legal pages, the contact close, the `ProductFrame` article, the product page's window surround, hung trims, the hover fill of list rows, the scrollbar track.
-- **Spool** (`{colors.spool}`): the default border colour, the 1px gap of every hairline grid, dividers in feature lists and the mobile nav, the footer's meta rule.
-- **Spool Light** (`{colors.spool-light}`): trim borders, the burger's outline, the navbar's tagline rule, the inert frame numerals in the footer.
-- **Edge** (`{colors.edge}`): primary text on ink and char; the hole colour of the fine perforation on trims (at 40% opacity).
-- **Edge Dim** (`{colors.edge-dim}`): secondary text, labels at rest, the pin wire (at 50 to 60% opacity).
-- **Punch** (`{colors.punch}`): the punched window only. It is never a background for copy, a card or a section.
+- **Ink** (`{colors.ink}`): all primary text, the primary button, app tiles, dock tooltips, the one ink card, and (at 10 to 15% alpha) window, card and footer borders.
+- **Desk** (`{colors.desk}`): the page ground. The menu bar is the same colour at 85% with a backdrop blur.
+- **Surface** (`{colors.surface}`): window title bars and status lines, group header rows in lists, the product spec panel, marker chips, the MoM explainer panel.
+- **White** (`{colors.white}`): window bodies, cards, the secondary button, the dock (85% with backdrop blur), text on ink and violet.
+- **Dim** (`{colors.dim}`): secondary text: leads, descriptions, mono-caps labels, the clock date, the "Planned" badge.
+- **Dim on Ink** (`{colors.dim-on-ink}`): secondary text on the ink card.
+- **Line** (`{colors.line}`): 1px rules inside windows: title bar and status line borders, list row dividers, panel and chip borders.
+- **Screen** (`{colors.screen}`) and **Screen Bar** (`{colors.screen-bar}`): the body and title bar of a dark window, and the backing of a screenshot thumbnail. Text and dots on them are white at 20 to 80% alpha.
 
-The theme also declares `accent-deep` (#6d4fd6) and `accent-ink` (#1d1440). `accent-deep` is used once, as the dark thread of the tape flag's weave; `accent-ink` and the shadcn `destructive` red are unused by any shipped surface. None of the three is part of the system.
+The MoM chart uses its own dark ground (`#0f1115`, text `#e8e8e8`); the scrollbar thumb is `#b9b5ad`. Both are one-off values, not tokens. `globals.css` also declares `accent`, an alias of violet that no component uses.
 
 ### Named Rules
-**The One Accent Field Rule.** The grained accent surface (`field-accent`) exists only on the rail. Everywhere else the accent appears as a strip, a stroke, a numeral, a plate face or a word, never as a section background. A new section that wants the accent gets a sprocket strip, not a field.
+**The One Accent Rule.** Violet is the only hue on the site. There is no green, amber or red for state; "Available" is violet-deep on mist and "Planned" is dim text in a line-coloured outline. Other colours appear only inside product screenshots, which are the products' own interfaces. One exception: the dock. Its tiles are filled, coloured gradients (violet, ink, green, blue, yellow notes, a calendar with today's date) in the manner of a desktop dock; that colour stays in the dock.
 
-**The Framed Char Rule.** Char is the only grey that forms a section background, and a char band is always closed top and bottom by an accent sprocket strip with ink holes (`PerfEdge hole="ink"`, 1rem on page headers and the contact close, 1.25rem on `ProductFrame`). An unframed char section does not exist in this world.
-
-**The Punched Window Rule.** White appears only as a window with an inset hairline (`inset 0 0 0 1px rgba(0,0,0,0.25)`) and a product screen or diagram inside it. A white panel without content punched into it does not exist.
-
-**The State Is a Mark Rule.** No site colour is a status colour. Accent is the rail's material, not "active"; edge-dim is secondary text, not "disabled". Status on the site is carried by the tape flag, grease tick, tape band and pin. Green, amber, red and blue exist only inside vignettes as the product's own UI semantics.
+**The Two Violets Rule.** Violet-deep is for anything read at text size on a light surface (links, checks, badges, focus). The lighter violet is for the mark, selection and tints. The lighter violet is not used as a text colour on white or surface.
 
 ## Typography
 
-**Display Font:** Barlow Condensed (with Arial Narrow, sans-serif), weights 300 / 400 / 500 / 600 / 700 via `next/font/google`
-**Body Font:** Barlow (with system-ui, sans-serif), weights 400 / 500 / 600
-**Label Font:** Barlow Condensed, caps, tracked (`label-caps`)
+**Display Font:** Geist (with Inter, system-ui, sans-serif), via `next/font/google`
+**Body Font:** Geist
+**Label/Mono Font:** Geist Mono (with ui-monospace, SF Mono, Menlo, monospace)
+**Brand Font:** Barlow 500 / 600, wordmark only
 
-**Character:** One condensed grotesk does all the speaking. Headlines, section heads, frame names, numerals, plates and labels are Barlow Condensed set in caps on 0.92 line-height with almost no tracking at display size, opening to 0.12 to 0.14em on labels and plates. Running copy is Barlow in sentence case. The pairing is one family at two widths, so the voice never changes, only the register. Tabular figures are on at the body (`"tnum" 1, "ss01" 1`), so every numeral, count and sample ID aligns.
-
-**Adaptation from the source world, confirmed in review:** the OWN-WORLD block prescribes a single condensed grotesk. The build sets running copy (product summaries, feature lines, provenance, governance cells, the legal pages, the footer blurb) in Barlow rather than Barlow Condensed as a readability adaptation for long product and legal text. Running copy is carried on trims, on char bands, in hairline cells or inside windows. Display, labels and numerals remain Barlow Condensed caps. Future surfaces inherit this split.
+**Character:** One sans at one width for everything, with headings kept at regular weight and tight tracking so they read as calm rather than loud. Mono capitals at 11px do the labelling. Tabular figures are on for the whole body (`"tnum" 1`) and headings balance (`text-wrap: balance`).
 
 ### Hierarchy
-- **Display** (500, `clamp(2.8rem, 6.6vw, 4.6rem)`, 0.92): the home headline, two lines with the second line as a span in accent. Page headers use the same shape at `clamp(2.6rem, 7vw, 5rem)` (product), `clamp(2.6rem, 7vw, 4.5rem)` (legal) and `clamp(3rem, 8vw, 6rem)` (clinical); the contact close h2 at `clamp(2.6rem, 6vw, 4.4rem)`. Caps, `text-wrap: balance`, 0.01em tracking, weight 500 throughout.
-- **Numeral** (300, `clamp(4rem, 12vw, 8rem)`, 0.8): the frame number on a product page header, tabular, accent, set light so it reads as a scale mark rather than a headline.
-- **Headline** (400, 2.6rem at base / 3.4rem at `md`, 0.92): `SceneHead`, the h2 of every section, with the scene word in accent (`01.`, `Why Stellar.`, `Governance.`, `Roadmap.`, `A.`) before the title in edge, and an accent hairline beneath.
-- **Title** (400, 2rem, 0.92): h3 in cells and product page h2s (`What it does`, `Status`, `Works with`). The scale steps around it by context: `ProductFrame` names 2.2rem / 2.5rem at `md`, legal h2 1.9rem, the demo box 1.8rem, governance h3 1.7rem, clinical vector cells 1.6rem, prev / next names 1.4rem, rail frame names 1.25rem.
-- **Body** (400, 1.0625rem, 1.5, Barlow): running copy on trims, in cells and in the footer. Lead paragraphs step to 1.125 to 1.35rem; trim feature lines and provenance drop to 0.9 to 0.95rem with `leading-snug`. Measure is capped at 42 to 60ch on trims and bands, 72 to 80ch on legal and note paragraphs.
-- **Label** (400, 0.8125rem, 0.12em, caps, line-height 1): `label-caps`; nav links, the "Selected · product · platform" readout, platform lines, "Planned", "Illustrative screen with synthetic data", "Last updated", footer meta, the rail's Previous / Next controls, back-links.
-- **Plate** (400, 0.9rem at `md` / 1.05rem at `lg`, 0.14em, caps): the text on plates. Frame numerals on ink, on sprocket strips and on the tick scale use the same family at 0.75 to 0.95rem with 0.1 to 0.16em tracking; the wordmark is 1.35rem at 0.1em with "Stellar" at weight 500 and "Infomatica" at weight 300.
+- **Display** (400, `clamp(2.25rem, 5vw, 3.5rem)`, 1.04, -0.04em): the h1 on product and clinical pages. The home h1 runs `clamp(2.125rem, 4.6vw, 3.25rem)` at 19ch; the contact heading `clamp(2rem, 4.4vw, 3.25rem)`; legal titles `clamp(2rem, 4.4vw, 3rem)`.
+- **Headline** (400, `clamp(1.75rem, 3.2vw, 2.5rem)`, 1.04, -0.04em): the h2 that opens a window or section, capped at 20 to 24ch.
+- **Title** (500, 1.5rem, 1.2, -0.02em): h3 in the principles cards.
+- **Subtitle** (500, 1.375rem, -0.02em): product names under a screenshot, pathology names, legal h2. Definition terms on the clinical page sit at 1.125rem medium.
+- **Numeral** (400, 2rem, 1, -0.04em, tabular): the four figures in the home window. The live MoM value is 3rem at weight 600 and -0.03em.
+- **Lead** (400, 1.0625rem, 1.55): the paragraph under a heading, in dim, capped at 56 to 62ch.
+- **Body** (400, 1rem, 1.55): running copy and list rows. Weight 500 marks names and links inside rows.
+- **Small** (0.9375rem; 0.875rem for the lowest tier): list secondary columns, the spec panel, the mail header fields, footer links and the footer note.
+- **Chrome** (500, 0.8125rem): window titles, menu bar links, desk file names, the small button, the clock and menu bar status text (those two at weight 400). Dock tooltips are 0.75rem.
+- **Label** (Geist Mono 500, 0.6875rem, 1.3, 0.07em, caps; the `label-caps` utility): window meta, window status lines, list column headers, list group rows, field labels (`dt`), the Available / Planned badge, the back link, footer column headings, Previous / Next.
+- **Wordmark** (Barlow 600 caps, 0.14em, line-height 1): "STELLAR" in ink and "INFOMATICA" at weight 500 in dim, on one line. 1rem in the footer, 0.8125rem in the menu bar.
+
+The build also sets a violet-deep `label-caps` line above several headings (the home and clinical h1, `SectionHead`'s `eyebrow` prop, "Principles", the principles cards). That usage is present in the code but is not a rule of this system.
 
 ### Named Rules
-**The One Voice Rule.** Everything that is not running copy is Barlow Condensed in caps. There is no third face, no serif, no italic. The screen vignettes use the same two families at miniature sizes (8 to 11px) with tabular figures for IDs and values.
+**The Regular Weight Rule.** h1 and h2 are weight 400 with -0.04em tracking and 1.04 line-height. h3 and h4 are weight 500 with -0.02em. No heading is bold.
 
-**The Numeral Rule.** Frame numbers are always two digits (`01` to `12`), always Barlow Condensed, always tabular. The numeral is printed on the sprocket strip, the tick scale, or beside the name in a list, never inside the window.
-
-**The Copy Has a Carrier Rule.** Barlow running copy sits on a trim, a char band, a hairline cell or in a window. On the accent field (the rail) only numerals, labels and the tape flag appear; no paragraph is set on the accent.
+**The Barlow Rule.** Barlow is the logo's typeface and appears only in the wordmark. Nothing else on the site is set in it.
 
 ## Layout
 
-The container is 80rem (`max-w-[80rem]`) with a 1rem gutter at base and 1.5rem from `sm`. The rail and every char band are full-bleed; the rail's inner padding is computed as `max(1rem, calc((100vw - 80rem) / 2 + 1.5rem))` so the first frame lines up with the container's left edge. The navbar is fixed, 4rem tall plus a 0.625rem accent sprocket strip; `main` is padded 4.6rem to clear it.
+The container is 76rem wide with a 1rem gutter, 1.5rem from `sm`. The home desk section is wider, 96rem. Breakpoints are Tailwind v4 defaults: `sm` 40rem, `md` 48rem, `lg` 64rem, `xl` 80rem. The menu bar is sticky and 3rem tall; `scroll-padding-top` is 4.5rem so anchored windows clear it.
 
-The first viewport is deliberately short: the headline top-left in a 1.2fr / 1fr grid at `lg` with the lead paragraph, the "Request a demonstration" plate and an "All products" arrow link in the right column, and the rail starting inside the first screen at both desktop and phone widths. Sections after the rail step down the page at 6rem (`mt-24`: Why Stellar, Governance) and 7rem (`mt-28`: product groups, Roadmap, Contact), each opened by a `SceneHead` with an accent hairline, with 2.5rem (`mt-10`) between the head and its content. Facts and capabilities use the hairline grid: cells with `gap-px` on a spool background so the 1px gap draws the lines, 1.75rem internal padding (1.5rem on the clinical vector cells), 2 to 3 columns from `sm` / `md`.
+A page is a vertical stack of windows on the desk, 2rem apart (2.5 to 3rem from `md`). Inner pages start with a mono-caps back link, then a first window that animates in. Document-like windows (home README, product header, clinical intro, legal) pad 2.5rem by 1.5rem, 3.5rem by 3rem from `sm`. Section windows pad 2rem by 1.25rem, 3rem by 2.5rem from `sm`. List windows pad 0.5rem at the sides so rows run nearly edge to edge. Some windows are capped: 52rem for the home README, 56rem for the contact and legal windows.
 
-The rail itself: frames are 15rem wide at base, 17rem at `sm`, 19rem at `lg`, with a 0.75rem gap. Narrow screens drop the number of frames visible, never the frame size. The scroller uses `scroll-snap-type: x mandatory` with `scroll-padding-inline` matched to the rail padding, mouse-drag scrubbing (pointer events, 4px dead zone), Arrow / Home / End keys on the listbox, and `sessionStorage` persistence of the active frame. Above the frames sits a tick scale (`rail-ticks`: a hairline every fifth of a frame at 40% height, a 100%-tall major at frame pitch) with the numerals riding it in ink at 90%; the tape flag hangs over the top-left corner of the frame in view and tracks it with a spring.
+The home desk is a three-column grid from `xl`: 13rem of desk files (two columns of three), the README window, 13rem of desk files. Below `xl` all twelve files sit under the window in a grid of 3, 4 (`sm`) or 6 (`md`) columns. Screenshots in "Selected systems" are a two-column grid from `md` with 2rem by 3rem gaps. The principles board is a six-column grid from `md` with 1rem gaps: one card spans four columns, the rest span two. The product header window splits 1.5fr / 1fr at `lg` into copy and a spec panel.
 
-Trims hang on pins under the rail, in the roadmap section and on product pages: a wire (`h-px`, edge-dim at 50 to 60%), a `Pin` per trim, the trim overlapping the pin by 0.25rem, 2 columns at base, 3 to 5 from `sm` / `lg`. Under the rail the trims carry the active product's first four feature lines as text, not stills, because exactly one screen vignette exists per product (confirmed in review); the fifth column holds the "View {product}" plate and the "All products" link.
-
-Product pages run: char header band with the back-link, group readout, numeral and name; the large window on a char surround closed by a 0.875rem strip; a 1.1fr / 1fr grid of summary, provenance and "What it does" beside the Status, "Works with" and demo aside; a two-cell prev / next hairline nav; an "All products" secondary plate. Legal pages set a 72ch column of 1.0625rem copy at `leading-relaxed`.
-
-Breakpoints are Tailwind v4 defaults: `sm` 40rem, `md` 48rem, `lg` 64rem. `prefers-reduced-motion` collapses every transition and animation to 0.01ms; the rail then jumps instead of smoothing and the tape flag moves in zero time.
+The footer sits on the desk (no window) inside the container under an ink 15% rule: a 1.3fr column and four group columns from `md`. From `md` it has 7rem of bottom padding so the fixed dock does not cover it. The dock is hidden below `md`; below `lg` the menu links collapse into a sheet.
 
 ## Elevation & Depth
 
-Depth is material, not atmospheric. The page is flat ink under a static 7% grain; depth appears only where one thing physically lies on another: a plate on the bench, tape on a sprocket, a window punched through a frame, a pin's foot on the wire. There are no glows, no coloured shadows, no blur haloes anywhere on the site. The only blur is the navbar's 2px backdrop over 95% ink.
+Depth is one step: windows sit slightly above the desk. Inside a window everything is flat and separated by 1px line rules or a surface tint. Cards outside windows (the principles board, previous / next links) are flat with a border.
 
 ### Shadow Vocabulary
-- **Plate lift** (`box-shadow: 0 3px 8px -2px rgba(0,0,0,0.5)`): every plate at rest, all three tones. The shadow never changes on hover; hover is the tape tone, press is a 1px translate.
-- **Window inset** (`box-shadow: inset 0 0 0 1px rgba(0,0,0,0.25)`): the punched edge of every white window on rail frames, product frames and product pages.
-- **Active frame ring** (`box-shadow: 0 0 0 3px var(--color-ink), 0 0 0 5px var(--color-edge)`): the frame in view on the rail, a doubled key-line rather than a shadow.
-- **Tape drop** (`feDropShadow dy=3 stdDeviation=2.5 flood-opacity=0.55` inside the SVG): the tape flag's own shadow onto the rail; the tape band uses `0 1px 2px rgba(0,0,0,0.45)`.
-- **Rail focus** (`inset 0 0 0 3px var(--color-ink)`): keyboard focus on the scroller. Elsewhere focus is the global 2px accent outline at 3px offset.
+- **Window** (`box-shadow: 0 1px 0 rgba(255,255,255,0.7) inset, 0 28px 60px -32px rgba(40,30,80,0.28), 0 6px 18px -10px rgba(40,30,80,0.14)`): every window, light or dark. A top inner highlight and two soft violet-grey drops. Declared as `--shadow-window`.
+- **App tile** (`box-shadow: 0 6px 14px -8px rgba(11,11,12,0.6)`): under every app tile, removed when a tile is shrunk into a pill chip.
+- **Dock** (`box-shadow: 0 18px 40px -18px rgba(40,30,80,0.45)`): under the dock, with a `backdrop-filter: blur` on its 85% white ground. The menu bar has the same blur and no shadow.
+- **Chart point** (`box-shadow: 0 2px 6px rgba(0,0,0,0.5)`): the patient dot inside the MoM chart.
+- **Focus** (`outline: 2px solid` violet-deep, `outline-offset: 3px`, 4px radius): global `:focus-visible`.
 
 ### Named Rules
-**The No Glow Rule.** Shadows are black, soft and short (8px blur or less) and only sit under things that are physically lifted: plates, tape, the pin's foot. Nothing emits light, and the accent never casts a coloured shadow.
-
-**The Grain Is Still Rule.** The fixed `.grain` overlay (7% opacity, overlay blend, 220px fractal-noise tile) and the coarser rail grain (`field-accent`, 160px tile at 20% alpha) are the only texture, and neither moves. New surfaces inherit the grain by being on the page; it is never re-applied locally.
+**The Windows Float Rule.** Shadows belong to things that sit on the desk: windows, app tiles and the dock. Content inside a window gets a rule or a tint, not a shadow.
 
 ## Shapes
 
-Hard corners everywhere. The world's radius token is 2px (`--radius` 2px, `lg` 3px, `xl` 4px) and in practice the site renders square: plates, windows, trims, cells, bands, frames and the navbar burger are all 0 radius. The 2 to 3px step appears only inside vignette panels and chips, where it is the product's own UI. The only circles are the plate holes (0.375rem, three per column), the pin head, and the vignette status dots.
+Corners are soft and step up with the size of the object: 0.375rem for chips, tooltips and menu links; 0.4375rem for buttons; 0.5rem, 0.6875rem and 0.875rem for the three app tile sizes; 0.625rem for screenshot thumbnails; 0.75rem for panels inside windows and previous / next links; 0.875rem for windows; 1.125rem for the principles cards and the dock. Fully round is kept for the title bar dots, status badges and their dots, and the pill chips in the principles flow.
 
-Edges are perforated. Every transition between the ink field and the rail or a char band is a sprocket strip: 0.6 x 0.5rem square holes on a 1.25rem pitch (`sprocket-x`), ink-coloured when cut into accent, accent-coloured when cut into an ink rail frame. Trims carry a finer round perforation in edge at 40% (`perf-x` via `PerfEdge hole="edge"`, 0.625rem tall). Strip heights: 1rem on the rail, page headers, the contact close and the footer; 1.25rem on `ProductFrame`; 0.875rem under the product page window; 0.75rem on rail frames; 0.625rem on trims and the navbar.
+Borders are 1px: ink at 10% around light windows, cards and the dock; ink at 15% around thumbnails, the secondary button and above the footer; ink at 80% around dark windows; line inside windows. Windows clip their content (`overflow: hidden`), so a screenshot fills a dark window edge to edge under the title bar.
 
-Recurring silhouettes: the punched 35mm frame (every rail frame), the Stellar mark of four discs with a star formed in the space between them (the `Mark`, `app/icon.svg`, source set in `public/brand/`), the folded tape strip with a torn foot (`TapeFlag`), the push pin, and the plate with hole columns. Lines are hairlines: 1px borders in spool or spool-light, an accent 1px rule under scene heads, a 1px accent/60 left rule on provenance quotes, and a 1px accent border on the product page's demo box.
+Icons are drawn inline with one stroke weight, round caps and joins, no fill. Interface arrows and the check are on a 16 grid at a 1.6 stroke and sized 1em. Product glyphs are on a 24 grid at a 1.7 stroke, one per product plus mail, home and list. The mark is four ink discs with a violet four-point star in the space between them, matching `public/brand/`.
 
 ## Components
 
-### Buttons (Plates)
-A plate is a punched metal tag: a 0.375rem hole column at each end, condensed caps text, hard corners, one soft shadow. Tactile and matter-of-fact.
-- **Shape:** square (0 radius), 2.75rem tall at `md` with 2.25rem side padding; 3.5rem tall at `lg` with 3rem side padding. Holes are three circles per side, 0.25rem apart, 0.375rem in from the edge.
-- **Primary:** accent face, ink text, ink holes. "Request a demonstration" in the navbar (md), the hero and contact close (lg), the product page demo box (md, full width).
-- **Secondary:** transparent face, 1px accent border, accent text, outlined holes. "View {product}" under the rail and on every `ProductFrame`, "All products" on product pages, "View Stellar BioSentry" on the clinical page.
-- **Ink:** ink face, accent text, accent holes, 1px accent/60 border. Defined for use on the accent field; no shipped surface currently places a plate on the rail.
-- **Hover / Focus:** primary fills tape; secondary fills accent with ink text; ink brightens its border and shifts text to tape. 200ms ease-out on background, colour and transform. Press translates 1px down. Focus is the global accent outline.
-- **Text links:** `label-caps` in edge-dim with an inline arrow icon, hover to accent (on ink) or to edge (on char headers). The support address in the footer and contact close is display-size accent at 1.4rem, hover tape. Inline links in running copy are edge, underlined, hover accent.
+### Buttons
+Small rectangular buttons with a soft corner, medium weight text and an optional trailing arrow.
+- **Shape:** 0.4375rem radius. `sm` is at least 2rem tall (0.25rem by 0.75rem, 0.8125rem text); `md` at least 2.75rem (0.5rem by 1rem, 0.9375rem); `lg` at least 3rem (0.75rem by 1.25rem, 1rem). Weight 500, 0.375rem gap to the icon.
+- **Primary:** ink fill, white text; hover turns violet-deep. "Request a demo" in the menu bar (`sm`), the home window and product headers (`md`).
+- **Secondary:** white fill, ink text, ink 15% border; hover darkens the border to ink 60%. Sits beside a primary or accent button.
+- **Accent:** violet-deep fill, white text; hover turns ink. Used once, for "Write to us" in the contact window (`lg`).
+- **States:** background, border and text colour change over 150ms ease-out; press scales to 0.97.
+- **Arrow link:** violet-deep medium text with a trailing right arrow, underlined on hover.
+- **Back link:** mono-caps in dim with a left arrow, at least 2.75rem tall; hover turns ink.
+- The primitives also define an `onDark` tone (white fill, violet hover); no shipped surface mounts it.
 
-### Icons
-Three arrows (left, right, down) at 1em, 1.5 stroke, square caps, drawn to match the mark. The burger is the same stroke idiom at 2px with round caps. No icon library ships; every icon is inline SVG in `primitives.tsx`.
+### Window
+The signature container. A rounded (0.875rem) white box with an ink 10% border and the window shadow.
+- **Title bar:** 2.5rem tall on surface with a line rule below. Three 0.625rem dots in ink 15% at the left (decorative, not controls), the title centred at 0.8125rem medium in ink 80% and truncated, and mono-caps meta in dim at the right (hidden below `sm`).
+- **Titles** read like file or window names: `README.txt`, `Infinity.app`, `Clinical-logic.txt`, "Systems", "Roadmap", "New Message". Meta is a count or a group ("12 items", "6 of 12", "4 planned", the product group).
+- **Status line:** optional; mono-caps in dim on surface with a line rule above, 0.625rem by 1rem padding. One plain sentence about the window's contents.
+- **Dark variant:** screen ground, screen-bar title bar, white 10% rules, dots in white 20%, title in white 80%, meta in white 50%. It holds one screenshot at full width, titled "{Product} · {Screen}" with the meta "Live screen, details blurred".
+- **Entrance:** the first window on a page uses `window-in` (opacity 0 to 1, 10px rise, scale 0.985 to 1, 320ms, `cubic-bezier(0.165, 0.84, 0.44, 1)`). Other windows do not animate.
 
-### Windows
-The only surface that is white. Punch background, ink text, inset hairline, 0.375rem padding on rail frames, 0.5rem on `ProductFrame`, 0.5 to 0.75rem on product pages; inside sits a `ScaledScreen` rendering a vignette at a 560 / 640 / 720px design width scaled to fit at 16:10. Every vignette prints an "Illustrative data" tag in its title bar, and the product page window carries the `label-caps` caption "Illustrative screen with synthetic data". Vignettes have their own interior chrome palette (`#0f1115` field, `#13161c` bar, `#171a20` panel, white/10 rules, accent for the brand dot and primary button, status dots and chips in `#35c46a` ok / `#f2b134` warn / `#ff4d3d` err / `#4aa8ff` info) which depicts the product UI and does not leak onto the site. The clinical page's diagrams (`PathologyGrid`, `MoMExplainer`) sit in the same punched windows.
+### App Tile and Desk File
+- **App tile:** a square with a white single-stroke glyph on ink and the tile shadow. Sizes: 2rem (lists), 2.75rem (dock), 3.5rem (desk and product header). Two other tones exist for non-product tiles: violet-deep (mail) and white with an ink 10% border (all systems, home).
+- **Desk file:** a 6rem-wide link. A system with a captured screen shows that screen as a small file preview with a folded corner, named `Name.app`; a system without one is a white text-file icon with a TXT tag, named `Name.txt`. On hover the file rises, tilts 2 degrees and scales to 1.06 (200ms), and the name gets a violet-deep label.
 
-### Trims
-Running copy's carrier. A bordered strip (1px spool-light) on char, a fine edge perforation top and bottom at 40%, 0.625 x 0.75rem text padding, Barlow at 0.9rem `leading-snug` in edge. Hung trims sit under a `Pin` and overlap it by 0.25rem; the roadmap trim adds the product name as a `label-caps` line in accent above the feature line and "Planned" in edge-dim below it, and the whole trim is a link whose border turns accent on hover. The footer hangs its legal links the same way as single-line trims at 0.85rem. On `ProductFrame` the trim grows to a full ink column with the frame name, platform label, summary, four grease-ticked feature lines, a provenance quote and a secondary plate.
+### Dock
+A fixed bar at the bottom centre (1rem from the edge), shown from `md`: 55% white with a strong backdrop blur, a white 60% border, 1.25rem corners and the dock shadow. It holds a home tile with the mark, five coloured section tiles (Systems, Index, Principles, Roadmap, Clinical logic), a divider, a calendar tile showing today's weekday and date, and a mail tile. On hover a tile scales to 1.28 from its bottom edge and rises 0.25rem (200ms ease-out), with a small white tooltip above it.
 
-### Frames
-- **Rail frame:** 15 / 17 / 19rem wide, ink, accent sprocket strips top and bottom (0.75rem), numeral in accent and the short line in `label-caps` on the first row, the window, then the name at 1.25rem caps. Active frame carries the doubled key-line ring; inactive frames sit at 95% opacity and lift to 100% on hover.
-- **Product frame (`ProductFrame`):** a char article with 1.25rem accent sprocket strips top and bottom, the numeral printed on the top strip in a small accent tag at weight 500, a 1.15fr / 1fr grid of window and trim that alternates sides down the page.
-- **Cells:** the hairline grid (`gap-px border border-spool bg-spool`, ink cells at 1.75rem padding). Used for Why Stellar facts, the four governance capabilities (each led by a grease tick), clinical input vectors, "Works with" rows, and prev / next navigation. Rows in a list variant hover to char.
+### Screenshots
+Captures live in `public/shots` and are registered in `lib/shots.ts` with source, pixel size, window title and alt text; names, sample IDs, client codes and money figures are blurred before a file is added. On the home page a capture is a 16:9 thumbnail cropped from the top left, on a screen-colour backing with 0.625rem corners and an ink 15% border, zooming to 1.02 on hover (300ms). On a product page each capture fills a dark window at its natural ratio.
 
-### Header Bands
-Product, clinical and legal page headers and the contact close are char bands framed by 1rem accent sprocket strips. Inside: a `label-caps` back-link with an arrow (and the group readout on product pages), the display headline in edge at weight 500, and a `label-caps` or body line in edge-dim beneath. Padding 2.5rem at base, 3.5rem at `md` (5rem on the clinical header); the contact close runs 4rem / 6rem.
+### Lists
+Finder-style tables inside a window.
+- **Column header:** mono-caps in dim with a line rule below; hidden on small screens, where a row stacks.
+- **Group row:** mono-caps in ink on a surface band (systems list only).
+- **Row:** 0.875rem vertical padding and a line rule below (none on the last). A small app tile and medium-weight name lead; secondary columns are dim at 0.9375 and 0.875rem. In the systems list the whole row is a link: hover fills mist with 0.5rem corners and nudges the trailing arrow up and right by 0.125rem. In the roadmap list only the name is a link and the last column is a status badge.
+- **Feature list:** a two-column list from `md`; each row is a violet-deep check and one line.
+- **Definition grid:** two or three columns; each item has a line rule above, a medium term and a dim description.
 
-### State Marks
-- **Tape flag:** 4 x 7.5rem SVG; woven tape pattern in tape with lighter (`#b9a3ff`) and darker (`#6d4fd6`) threads, a fold band with a falling shadow, torn foot, the frame numeral in grease pencil at weight 600. One per rail, over the frame in view, spring-tracked (`stiffness 260, damping 28`).
-- **Grease tick:** 1.25rem filled hand-stroke in accent through `filter: url(#grease)` (fractal-noise displacement, scale 1.6). One per available feature line and per governance capability.
-- **Tape band:** a small rotated (-1.5 degrees) strip of striped tape (`tape` / `#b9a3ff` at 2px) reading "Available", 0.75rem caps, on product page Status rows.
-- **Pin:** 0.875 x 1.5rem SVG; radial-shaded accent head (`#d2c4ff` to `#8f6bff` to `#3e2a8a`), grey shaft, a dark foot ellipse. Carries every hung trim and the footer's legal links.
-- **Grease cross:** defined in `primitives.tsx` and as a CSS utility but mounted on no page. It is vocabulary in reserve, not a shipped state.
+### Status Badge and Chips
+- **Available:** mono-caps violet-deep on mist, fully round, with a 0.375rem violet-deep dot.
+- **Planned:** mono-caps dim in a line-coloured outline, with a dim 50% dot. The state is always written as a word, never shown by colour alone.
+- **Marker chip:** surface fill, line border, 0.375rem corners, 0.9rem medium text.
+- **Flow chip:** a fully round outlined pill holding a round small tile and a mono-caps product name; the border darkens on hover.
 
-### Section Heads
-`SceneHead`: the scene word in accent followed by the title in edge, an optional 60ch line in edge-dim, and a 1px accent rule under the whole row. An optional right slot takes controls. Scene words as shipped: product group numbers (`01` to `04`), "Why Stellar", "Governance", "Roadmap", and letters `A` to `C` on the clinical page.
+### Cards and Panels
+- **Principles cards:** 1.125rem corners, 1.75rem padding, no shadow. White with an ink 10% border by default; one card is a violet gradient (`linear-gradient(150deg, #8f6bff 0%, #5b3fd0 70%)`) and one is ink, both with white text. Each has a 1.5rem medium heading and a short paragraph.
+- **Spec panel:** surface fill, line border, 0.75rem corners; rows of mono-caps label over value, separated by line rules. On product pages it lists "Runs on" and each capability with its status badge.
+- **Previous / next:** two white outlined links (0.75rem corners, at least 4rem tall) with a mono-caps direction over the product name and an arrow; the border darkens on hover.
+
+### Mail Compose
+The contact block is a window titled "New Message". Two header rows ("To:" and "Subject:", dim labels 4rem wide, line rules below) sit above a body holding a display-size heading, a lead and two large buttons (accent and secondary). The action is a `mailto:` link; there is no form.
+
+### Inputs
+One input exists, the MoM range slider: a native range control tinted with `accent-color` violet-deep, with a semibold label above and the numeral readout below.
 
 ### Navigation
-Fixed ink/95 bar, 4rem tall, wordmark left (mark plus "STELLAR Infomatica" with the second word at weight 300), the tagline "Laboratory software suite" in `label-caps` behind a spool-light hairline at `lg`, links "Products / Why Stellar / Clinical logic / Contact" in `label-caps` edge-dim with a transparent bottom border that turns accent on the current page and text that lifts to edge on hover, and a primary plate at the end. A 0.625rem accent sprocket strip closes the bar. Below `md` the links collapse behind a square spool-light burger into a stacked list with spool dividers and a full-width plate.
+A sticky menu bar 3rem tall on the desk colour at 85% with a backdrop blur and an ink 10% rule below. Left: the compact wordmark. From `lg`: links at 0.8125rem medium in ink 75%, each with a 0.375rem-cornered ink 7% hover fill. Right: a status sentence with a violet-deep dot (from `xl`), the clock (from `md`; date in dim, 24-hour time in ink, rendered after mount), and the small primary button (from `sm`). Below `lg` a 2.75rem icon button opens a sheet on the desk colour: links at 1.0625rem medium in rows at least 3rem tall with ink 10% rules and a trailing arrow, then a full-width primary button.
 
 ### Footer
-Opened by a 1rem accent sprocket strip; wordmark, a 42ch blurb, the support address at display size; four group columns headed `label-caps` in accent ("01 · Laboratory operations" through "04 · People and finance") with numerals in spool-light that turn accent on hover; legal pages and "Clinical logic" hung on pins from a wire; a `label-caps` meta row with the product count and the synthetic-data notice above a spool rule.
+On the desk, not in a window. The wordmark, a 30ch line in dim and the support address; four product-group columns with a mono-caps heading in dim and links in ink 80% that turn ink and underline on hover; then an ink 10% rule, a dim note at 0.875rem and the legal links.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** put every product screen and clinical diagram inside a punched white window with the inset hairline; the window is the only white on the site.
-- **Do** carry running copy on a trim, a char band, a hairline cell or inside a window; on the rail use numerals, labels and the tape flag only.
-- **Do** frame every char band with a 1rem accent sprocket strip top and bottom (`PerfEdge hole="ink"`), and cut accent holes into ink rail frames.
-- **Do** keep the grained accent field (`field-accent`) to the rail; elsewhere the accent is a strip, a stroke, a numeral, a plate or a word.
-- **Do** mark state with the shipped vocabulary: tape flag in view, grease tick available, tape band "Available" on product pages, pin plus perforated trim captioned "Planned" for roadmap items.
-- **Do** set frame numbers as two tabular digits in Barlow Condensed on the sprocket strip, the tick scale or beside the name in a list.
-- **Do** keep plates square, with hole columns and the one plate shadow (`0 3px 8px -2px rgba(0,0,0,0.5)`); hover is the tape tone.
-- **Do** build facts, capabilities and lists on the hairline grid (`gap-px` on spool) rather than on cards.
-- **Do** keep the register industry-facing: "Request a demonstration", "Products", "Status", "Works with", "Planned", "Illustrative data".
-- **Do** author new imagery as inline SVG in code; nothing rasterised ships, and `app/icon.svg` carries its own hand-authored note.
-- **Do** print "Illustrative data" in the title bar of any new screen vignette and caption its window as illustrative.
+- **Do** put each block of content in a window with a title bar: three grey dots, a centred title that reads like a file or window name, and mono-caps meta where there is a count or category.
+- **Do** keep the desk as the only page ground and let windows, the footer and the dock sit on it.
+- **Do** show a product by its app tile (ink square, single-stroke white glyph) wherever it is named in a list or chip.
+- **Do** show product screens as masked captures registered in `lib/shots.ts`, in a dark window or a dark-backed thumbnail, with alt text that says what the screen shows.
+- **Do** set h1 and h2 at weight 400 with -0.04em tracking, and use Geist Mono caps (0.6875rem, 0.07em) for window meta, status lines, column headers and field labels.
+- **Do** use violet-deep for accents at text size and write state as a word ("Available", "Planned") inside its badge.
+- **Do** keep motion to 150 to 320ms ease-out on transform, opacity and colour, with a scale-down on press (0.95 to 0.97).
+- **Do** leave 7rem of bottom space from `md` on any page so the dock does not cover the last content.
+- **Do** keep targets at least 2.75rem tall on touch layouts (menu button, sheet rows, back link, `md` buttons).
 
 ### Don't:
-- **Don't** add a glow, a coloured shadow, a blur halo or a gradient wash; shadows are black, short and only under lifted things.
-- **Don't** use orange anywhere; the accent is purple and the token is `accent`. The contract's "grain-orange" wording is historical.
-- **Don't** use accent, green, amber, red or blue as status colours on the site; status inside vignettes is the product's own UI and stays in the window.
-- **Don't** introduce a third typeface, a serif or an italic.
-- **Don't** set a paragraph in Barlow Condensed, or set Barlow running copy on the accent field.
-- **Don't** animate the grain, swing the trims, tilt the frames or pulse anything; motion is scroll inertia, the tape flag spring and 200 to 300ms hover and ring transitions.
-- **Don't** round corners beyond the 2px hairline; plates, windows, trims, bands and frames are square.
-- **Don't** build a hero image, an icon feature grid, a testimonial strip or a logo wall; the world refuses the healthcare-SaaS layout and the site publishes no customer logos, testimonials or certifications.
-- **Don't** add a kicker or eyebrow above a headline; the only thing that precedes a headline is the scene word inside `SceneHead` or a `label-caps` back-link.
-- **Don't** change frame size on narrow screens; drop the number of frames in view instead.
+- **Don't** add a second accent or a status hue; state is violet-deep on mist or dim in an outline.
+- **Don't** set anything but the wordmark in Barlow, and don't add another typeface.
+- **Don't** use bold headings; h1 and h2 stay at 400, h3 and h4 at 500.
+- **Don't** use the lighter violet for text on white or surface.
+- **Don't** put shadows on content inside a window; shadows are for windows, app tiles and the dock.
+- **Don't** make the title bar dots look like working controls (no red, yellow, green); they are three grey dots.
+- **Don't** draw mock-up screens or use unblurred captures; a screen on the site is a real capture with names, IDs and figures blurred.
+- **Don't** publish customer logos, testimonials, certifications or pricing; none exist for public use.

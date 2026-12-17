@@ -4,7 +4,7 @@ export type Mark = "committed" | "deferred";
 
 export interface Product {
   slug: string;
-  frame: number; // position on the rail, 01..12
+  frame: number; // display order, 1..12
   name: string;
   short: string; // one line on the frame
   group: ProductGroup;
@@ -93,31 +93,33 @@ export const PRODUCTS: Product[] = [
       { label: "WhatsApp report delivery", mark: "committed" },
       { label: "Trend bands on reports", mark: "deferred" },
     ],
-    related: ["synapse", "telo", "nexus"],
+    related: ["synapse", "affinity", "nexus"],
   },
   {
-    slug: "telo",
+    slug: "affinity",
     frame: 3,
-    name: "Stellar Telo",
-    short: "Billing and reporting layer",
+    name: "Affinity",
+    short: "Client-side LIS",
     group: "lab-floor",
-    platform: "Web, Next.js + read-only LIS bridge",
+    platform: "Web, one deployment per lab",
     summary:
-      "Telo is the B2C and B2B billing and reporting layer that sits on top of the legacy LIS. It reads the LIS through a small bridge, stamps every row it writes with its origin, and gives the counter a fast, modern screen without migrating a single record.",
+      "Affinity is the laboratory information system a client lab runs for itself: orders, billing, worksheets and reporting on its own deployment and its own database. It integrates directly with Stellar Infinity, so the client lab and the Infinity laboratory work from connected systems.",
     features: [
-      "B2C and B2B billing over the existing LIS tables",
-      "Worksheet reports and lookups served over HTTP by the Listec bridge",
-      "Per-client invoice branding",
-      "Payment transaction tracking and balance pinning",
-      "Role overrides per user on top of LIS roles",
-      "Every row it creates carries a visible origin marker",
+      "Direct integration with Stellar Infinity",
+      "Order registration with sample ID accessioning, lab receipts and bills",
+      "Patient and client (B2B) orders against a test catalogue and rate lists",
+      "Worksheets and result entry on the same worksheet model as Infinity",
+      "Reporting: search results, preview the report, download it on the lab's letterhead, or put it on hold",
+      "Client accounts, ledgers and payment tracking",
+      "Users and roles, with an audit trail",
+      "One deployment per lab, on the lab's own SQL Server database",
     ],
-    provenance: "In daily use at the counter; shares its stored procedures with Infinity.",
+    provenance: "Forked from Stellar Telo in October 2026. The screen shown is its demonstration deployment, with an invented laboratory's data.",
     marks: [
-      { label: "B2B billing", mark: "committed" },
-      { label: "Invoice branding", mark: "committed" },
+      { label: "Billing, worksheet and reporting", mark: "committed" },
+      { label: "Direct integration with Infinity", mark: "committed" },
     ],
-    related: ["infinity", "nexus"],
+    related: ["infinity", "synapse"],
   },
   {
     slug: "nexus",
