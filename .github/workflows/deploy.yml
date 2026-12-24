@@ -37,10 +37,11 @@ jobs:
           local-dir: ./out/
           server-dir: ./
           protocol: ftps
-          # v3: the v2 state file listed folders that no longer exist on the
-          # server, so uploads into them failed with 550. A new state name
-          # makes the action upload everything and create the folders again.
-          state-name: .ftp-deploy-sync-v3.json
+          # v4: the v2 and v3 state files listed folders that no longer exist on
+          # the server, so syncing them failed with 550. A new state name makes
+          # the action upload everything and create the folders again. The fixed
+          # build name in next.config.ts keeps it from happening again.
+          state-name: .ftp-deploy-sync-v4.json
           dangerous-clean-slate: false
           exclude: |
             **/.git*
@@ -48,4 +49,5 @@ jobs:
             **/node_modules/**
             **/.ftp-deploy-sync-v2.json
             **/.ftp-deploy-sync-v3.json
+            **/.ftp-deploy-sync-v4.json
           log-level: standard
