@@ -371,7 +371,7 @@ Corners are soft and step up with the size of the object: 0.375rem for chips, to
 
 Borders are 1px: ink at 10% around light windows, cards and the dock; ink at 15% around thumbnails, the secondary button and above the footer; ink at 80% around dark windows; line inside windows. Windows clip their content (`overflow: hidden`), so a screenshot fills a dark window edge to edge under the title bar.
 
-Icons are drawn inline with one stroke weight, round caps and joins, no fill. Interface arrows and the check are on a 16 grid at a 1.6 stroke and sized 1em. Product glyphs are on a 24 grid at a 1.7 stroke, one per product plus mail, home and list. The mark is four ink discs with a violet four-point star in the space between them, matching `public/brand/`.
+Icons are drawn inline with one stroke weight, round caps and joins, no fill. Interface arrows and the check are on a 16 grid at a 1.6 stroke and sized 1em. Product glyphs are on a 24 grid at a 1.7 stroke, one per product plus mail, home and list. BioSentry is the exception: it has a logo of its own, a filled shield with three waves, and shows that at 1.3em. The mark is four ink discs with a violet four-point star in the space between them, matching `public/brand/`.
 
 ## Components
 
