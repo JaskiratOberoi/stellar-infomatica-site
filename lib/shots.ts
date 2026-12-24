@@ -1,7 +1,8 @@
 /* Real screens captured from the running systems. Names, sample IDs,
    client codes and money figures are blurred before a file lands in
    public/shots; nothing here is a mock-up. The Affinity screen is from
-   its demonstration deployment, whose laboratory and patients are invented. */
+   its demonstration deployment and the BioSentry screens from a test copy;
+   their laboratories and patients are invented. */
 export interface Shot {
   src: string;
   width: number;
@@ -27,7 +28,9 @@ export const SHOTS: Record<string, Shot[]> = {
     { src: "/shots/polaris-panel.jpg", width: 1264, height: 833, title: "Vitamin panel", alt: "Stellar Polaris console in read-only mode: the ordered test list, worksheet filters, the background scheduler and the results log." },
   ],
   biosentry: [
-    { src: "/shots/biosentry-risk-analysis.jpg", width: 1596, height: 926, title: "Risk analysis", alt: "Stellar BioSentry risk analysis: marker MoM values plotted against the median with the computed risk for each condition." },
+    { src: "/shots/biosentry-risk-v2.jpg", width: 1600, height: 1060, title: "Risk analysis", note: "Demo data", alt: "Stellar BioSentry risk analysis: background, biochemistry, NT and final combined risk for Trisomy 21, 18 and 13, high risk in red and low risk in green, above charts of risk against maternal age." },
+    { src: "/shots/biosentry-worksheet-v2.jpg", width: 1600, height: 900, title: "Worksheet", note: "Demo data", alt: "Stellar BioSentry worksheet: the patient list beside one page holding patient details, medical history and pregnancy context, with the due date and gestational age worked out." },
+    { src: "/shots/biosentry-signin-v2.jpg", width: 1600, height: 900, title: "Sign in", note: "Live screen", alt: "Stellar BioSentry sign-in page: the screening windows for dual, quad and triple marker tests beside the sign-in form." },
   ],
   sense: [
     { src: "/shots/sense-overview.jpg", width: 1568, height: 726, title: "Overview", alt: "Stellar Sense overview: recent allergy screening records and their report status, with patient details blurred." },
